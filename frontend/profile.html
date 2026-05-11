@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profile — Nexus</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="nav-brand">⬡ Nexus</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/"><span>🏠</span> <span>Home</span></a></li>
+      <li><a href="/profile" class="active"><span>👤</span> <span>Profile</span></a></li>
+      <li id="navLogin"><a href="/login.html"><span>Login</span></a></li>
+      <li id="navRegister"><a href="/register.html" class="btn-nav"><span>Register</span></a></li>
+      <li id="navLogout" style="display:none;">
+        <a href="#" onclick="logout()"><span>🚪</span> <span>Logout</span></a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="page">
+    <div class="profile-layout">
+
+      <!-- Profile Hero -->
+      <div class="profile-hero card" id="profileHero">
+        <div class="profile-top">
+          <div class="avatar avatar-lg" id="profileAvatar" style="background:linear-gradient(135deg,#7c6aff,#ff6a9b);">?</div>
+          <div class="profile-info">
+            <div class="profile-name" id="profile-username">Loading…</div>
+            <div class="profile-handle" id="profileHandle">@—</div>
+            <div class="profile-bio" id="profile-bio">No bio yet.</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="followBtn" onclick="followUser()" style="display:none;">
+            Follow
+          </button>
+        </div>
+
+        <div class="profile-stats">
+          <div class="stat">
+            <div class="stat-value" id="postCount">0</div>
+            <div class="stat-label">Posts</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="profile-followers">0</div>
+            <div class="stat-label">Followers</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="profile-following">0</div>
+            <div class="stat-label">Following</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- User Posts -->
+      <div>
+        <div class="section-header">Posts</div>
+        <div id="user-posts">
+          <div class="empty-state">
+            <div class="icon">📭</div>
+            <p>No posts yet.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="script.js"></script>
+</body>
+</html>
